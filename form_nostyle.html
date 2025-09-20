@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+</head>
+<body>
+  <h1>Checkout form</h1>
+  <p>Below is an example form built entirely with Bootstrap’s form controls. Each required form group has a validation state that can be triggered by attempting to submit the form without completing it.</p>
+  <form>
+    <fieldset>
+      <legend>Billing address</legend>
+      <label for="firstName">First name</label>
+  <input type="text" id="firstName" name="firstName">
+
+      <label for="lastName">Last name</label>
+  <input type="text" id="lastName" name="lastName">
+
+      <label for="username">Username</label>
+  <input type="text" id="username" name="username">
+
+      <label for="email">Email (Optional)</label>
+      <input type="email" id="email" name="email">
+
+      <label for="address">Address</label>
+  <input type="text" id="address" name="address">
+
+      <label for="address2">Address 2 (Optional)</label>
+      <input type="text" id="address2" name="address2">
+
+      <label for="country">Country</label>
+  <select id="country" name="country">
+        <option value="">Choose...</option>
+        <optgroup label="America">
+          <option value="us">United States</option>
+        </optgroup>
+        <optgroup label="Asia">
+          <option value="kr">Korea</option>
+          <option value="jp">Japan</option>
+        </optgroup>
+        <optgroup label="Europe">
+          <option value="fr">France</option>
+          <option value="de">Germany</option>
+        </optgroup>
+      </select>
+
+      <label for="state">State</label>
+  <select id="state" name="state">
+        <option value="">Choose...</option>
+        <option value="ca">California</option>
+        <option value="seoul">Seoul</option>
+        <option value="busan">Busan</option>
+        <option value="tokyo">Tokyo</option>
+        <option value="paris">Paris</option>
+      </select>
+
+      <label for="zip">Zip</label>
+  <input type="text" id="zip" name="zip">
+
+      <input type="checkbox" id="same-address" name="same-address">
+      <label for="same-address">Shipping address is the same as my billing address</label>
+
+      <input type="checkbox" id="save-info" name="save-info">
+      <label for="save-info">Save this information for next time</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Payment</legend>
+  <input type="radio" id="credit" name="paymentMethod" value="credit" checked>
+      <label for="credit">Credit card</label>
+  <input type="radio" id="debit" name="paymentMethod" value="debit">
+      <label for="debit">Debit card</label>
+  <input type="radio" id="paypal" name="paymentMethod" value="paypal">
+      <label for="paypal">PayPal</label>
+
+      <label for="cc-name">Name on card</label>
+  <input type="text" id="cc-name" name="cc-name">
+
+      <label for="cc-number">Credit card number</label>
+  <input type="text" id="cc-number" name="cc-number">
+
+      <label for="cc-expiration">Expiration</label>
+  <input type="date" id="cc-expiration" name="cc-expiration">
+
+      <label for="cc-cvv">CVV</label>
+  <input type="text" id="cc-cvv" name="cc-cvv">
+    </fieldset>
+
+    <fieldset>
+      <legend>Additional Request</legend>
+      <label for="request">Request (Optional)</label><br>
+      <textarea id="request" name="request" rows="4" cols="40"></textarea><br>
+    </fieldset>
+
+    <button type="submit">Continue to checkout</button>
+  </form>
+</body>
+</html>

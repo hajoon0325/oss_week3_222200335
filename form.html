@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #fff;
+    }
+    h1 {
+      font-size: 2em;
+      font-weight: bold;
+      margin: 20px 0 10px 10px;
+    }
+    .input-row {
+      margin: 10px 10px 10px 10px;
+    }
+    input[type="text"] {
+      padding: 10px;
+      font-size: 1em;
+      border: 1px solid #aaa;
+      border-radius: 3px;
+      width: 180px;
+    }
+    button {
+      padding: 7px 15px;
+      font-size: 1em;
+      border: 1px solid #aaa;
+      border-radius: 3px;
+      background: #eee;
+      color: #222;
+      margin-left: 3px;
+    }
+    #addBtn {
+      background: #0085cc;
+      color: #fff;
+    }
+    #delBtn {
+      background: #08c63b;
+      color: #fff;
+    }
+    
+    ul {
+      margin: 15px 10px;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 5px;
+      font-size: 1em;
+    }
+  </style>
+</head>
+<body>
+  <h1>Dynamic Web Page</h1>
+  <div class="input-row">
+    <input type="text" id="itemInput" placeholder="apple, banana, kiwi">
+    <button id="addBtn">추가</button>
+    <button id="delBtn">삭제</button>
+  </div>
+  <ul id="itemList"></ul>
+  <script>
+    window.onload = function() {
+      var addBtn = document.getElementById('addBtn');
+      var delBtn = document.getElementById('delBtn');
+      var itemInput = document.getElementById('itemInput');
+      var itemList = document.getElementById('itemList');
+
+      addBtn.onclick = function() {
+        var value = itemInput.value;
+        if (value !== "") {
+          var items = value.split(',');
+          for (var i = 0; i < items.length; i++) {
+            var text = items[i].trim();
+            if (text.length > 0) {
+              var li = document.createElement('li');
+              li.innerText = text;
+              itemList.appendChild(li);
+            }
+          }
+          itemInput.value = "";
+        }
+      };
+
+      delBtn.onclick = function() {
+        itemList.innerHTML = "";
+      };
+    };
+  </script>
+</body>
+</html>

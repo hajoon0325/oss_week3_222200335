@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <style>
+    body {
+      background: #f8f9fa;
+
+    }
+    .logo {
+      width: 60px;
+      height: 60px;
+      background: #6f42c1;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2em;
+      font-weight: bold;
+      margin: 30px auto 10px auto;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+    .main-title {
+      text-align: center;
+      font-size: 2em;
+      font-weight: bold;
+      color: #212529;
+    }
+    .desc {
+      text-align: center;
+      color: #555;
+      margin-bottom: 25px;
+      font-size: 1em;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #dee2e6;
+      margin: 25px 0;
+    }
+    form {
+      max-width: 700px;
+      margin: 0 auto 40px auto;
+      background: #fff;
+      padding: 30px 25px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+    fieldset {
+      border: none;
+      margin-bottom: 20px;
+      padding: 0;
+    }
+    legend {
+      font-size: 1.2em;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #495057;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      margin-top: 15px;
+      color: #333;
+      font-size: 0.98em;
+    }
+    input[type="text"], input[type="email"], input[type="date"], select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      border: 1px solid #ced4da;
+      border-radius: 4px;
+      box-sizing: border-box;
+      font-size: 1em;
+      background: #f8f9fa;
+    }
+    input[type="checkbox"], input[type="radio"] {
+      margin-right: 7px;
+    }
+    .row, .row2, .row3 {
+      display: flex;
+      gap: 10px;
+    }
+    .row > *, .row2 > *, .row3 > * {
+      flex: 1;
+    }
+    button[type="submit"] {
+      background: #007bff;
+      color: #fff;
+      border: none;
+      padding: 12px 0;
+      border-radius: 4px;
+      font-size: 1.1em;
+      margin-top: 15px;
+      width: 100%;
+      font-weight: bold;
+    }
+    button[type="submit"]:hover {
+      background: #0056b3;
+    }
+    .note {
+      font-size: 0.9em;
+      color: #888;
+      margin-bottom: 10px;
+    }
+  </style>
+  <script>
+    function validateForm(event) {
+      event.preventDefault();
+      var firstName = document.getElementById('firstName').value.trim();
+      var lastName = document.getElementById('lastName').value.trim();
+      var username = document.getElementById('username').value.trim();
+      var email = document.getElementById('email').value.trim();
+      var address = document.getElementById('address').value.trim();
+      var country = document.getElementById('country').value;
+      var state = document.getElementById('state').value;
+      var zip = document.getElementById('zip').value.trim();
+      var ccName = document.getElementById('cc-name').value.trim();
+      var ccNumber = document.getElementById('cc-number').value.trim();
+      var ccExpiration = document.getElementById('cc-expiration').value.trim();
+      var ccCVV = document.getElementById('cc-cvv').value.trim();
+
+      if (firstName === "" || lastName === "" || username === "" || address === "" || country === "" || state === "" || zip === "" || ccName === "" || ccNumber === "" || ccExpiration === "" || ccCVV === "") {
+        alert("There's a blank in somewhere! Please fill out all things!");
+        return false;
+      }
+      if (email !== "" && !email.includes("@")) {
+        alert("email address is not right! please check again. [@ or Blank]");
+        return false;
+      }
+      if (ccNumber.length < 12 || isNaN(ccNumber)) {
+        alert("Card number should be number form and at lease 12 digits!");
+        return false;
+      }
+      if (zip.length < 3) {
+        alert("zip code should be more than 3 digits");
+        return false;
+      }
+      confirm("Are you submit this form?");
+      event.target.submit();
+    }
+  </script>
+</head>
+<body>
+  <div class="logo">B</div>
+  <div class="main-title">Checkout form</div>
+  <div class="desc">
+    Below is an example form built entirely with basic form controls. Each required form group has a validation state that can be triggered by attempting to submit the form without completing it.
+  </div>
+  <form onsubmit="validateForm(event)">
+    <fieldset>
+      <legend>Billing address</legend>
+      <div class="row">
+        <div>
+          <label for="firstName">First name</label>
+          <input type="text" id="firstName" name="firstName">
+        </div>
+        <div>
+          <label for="lastName">Last name</label>
+          <input type="text" id="lastName" name="lastName">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username">
+        </div>
+        <div>
+          <label for="email">Email (Optional)</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com">
+        </div>
+      </div>
+      <label for="address">Address</label>
+          <input type="text" id="address" name="address" placeholder="1234 Main St">
+      <label for="address2">Address 2 (Optional)</label>
+      <input type="text" id="address2" name="address2" placeholder="Apartment or suite">
+      <div class="row3">
+        <div>
+          <label for="country">Country</label>
+          <select id="country" name="country">
+            <option value="">Choose...</option>
+            <optgroup label="America">
+              <option value="us">United States</option>
+            </optgroup>
+            <optgroup label="Asia">
+              <option value="kr">Korea</option>
+              <option value="jp">Japan</option>
+            </optgroup>
+            <optgroup label="Europe">
+              <option value="fr">France</option>
+              <option value="de">Germany</option>
+            </optgroup>
+          </select>
+        </div>
+        <div>
+          <label for="state">State</label>
+          <select id="state" name="state">
+            <option value="">Choose...</option>
+            <option value="ca">California</option>
+            <option value="seoul">Seoul</option>
+            <option value="busan">Busan</option>
+            <option value="tokyo">Tokyo</option>
+            <option value="paris">Paris</option>
+          </select>
+        </div>
+        <div>
+          <label for="zip">Zip</label>
+          <input type="text" id="zip" name="zip">
+        </div>
+      </div>
+      <hr>
+      <input type="checkbox" id="same-address" name="same-address">
+      <label for="same-address">Shipping address is the same as my billing address</label>
+      <br>
+      <input type="checkbox" id="save-info" name="save-info">
+      <label for="save-info">Save this information for next time</label>
+    </fieldset>
+    <fieldset>
+      <legend>Payment</legend>
+  <input type="radio" id="credit" name="paymentMethod" value="credit" checked>
+      <label for="credit">Credit card</label>
+  <input type="radio" id="debit" name="paymentMethod" value="debit">
+      <label for="debit">Debit card</label>
+  <input type="radio" id="paypal" name="paymentMethod" value="paypal">
+      <label for="paypal">PayPal</label>
+      <div class="row2">
+        <div>
+          <label for="cc-name">Name on card</label>
+          <input type="text" id="cc-name" name="cc-name">
+          <div class="note">Full name as displayed on card</div>
+        </div>
+        <div>
+          <label for="cc-number">Credit card number</label>
+          <input type="text" id="cc-number" name="cc-number">
+        </div>
+      </div>
+      <div class="row2">
+        <div>
+          <label for="cc-expiration">Expiration</label>
+          <input type="date" id="cc-expiration" name="cc-expiration">
+        </div>
+        <div>
+          <label for="cc-cvv">CVV</label>
+          <input type="text" id="cc-cvv" name="cc-cvv">
+        </div>
+      </div>
+      <hr>
+    </fieldset>
+    <fieldset>
+      <legend>Additional Request</legend>
+      <label for="request">Request (Optional)</label><br>
+      <textarea id="request" name="request" rows="4" cols="40"></textarea><br>
+    </fieldset>
+    <button type="submit">Continue to checkout</button>
+  </form>
+</body>
+</html>
